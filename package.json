@@ -1,0 +1,54 @@
+{
+  "name": "@bumeo/sdk",
+  "version": "0.0.1-next.0",
+  "description": "TypeScript SDK for the Bumeo products. Covers Juris staking.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bumeo-Capital/bumeo-sdk.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "generate": "node scripts/generate-types.mjs",
+    "generate:check": "node scripts/generate-types.mjs --check",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run test/unit",
+    "test:live": "vitest run test/live",
+    "test:localnet": "vitest run test/localnet",
+    "test:browser": "npm run build && node test/browser/run.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@cosmjs/cosmwasm-stargate": "^0.36.2",
+    "@cosmjs/crypto": "^0.36.2",
+    "@cosmjs/proto-signing": "^0.36.2",
+    "@cosmjs/stargate": "^0.36.2",
+    "@types/node": "^22.20.7",
+    "ajv": "^8.20.0",
+    "json-schema-to-typescript": "^16.0.0",
+    "playwright": "^1.65.1",
+    "typescript": "5.9",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "webpack": "^5.113.0"
+  }
+}

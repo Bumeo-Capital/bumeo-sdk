@@ -1,0 +1,1105 @@
+{
+  "contract_name": "juris-staking-v2",
+  "contract_version": "0.0.1",
+  "execute": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "unstake": {
+            "additionalProperties": false,
+            "properties": {
+              "amount": {
+                "$ref": "#/definitions/Uint128"
+              }
+            },
+            "required": [
+              "amount"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "unstake"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "elevate": {
+            "additionalProperties": false,
+            "properties": {
+              "amount": {
+                "$ref": "#/definitions/Uint128"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "to_tier": {
+                "$ref": "#/definitions/Tier"
+              }
+            },
+            "required": [
+              "amount",
+              "to_tier"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "elevate"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "release": {
+            "additionalProperties": false,
+            "properties": {
+              "ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "ids"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "release"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "withdraw_released": {
+            "additionalProperties": false,
+            "properties": {
+              "limit": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "withdraw_released"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "additionalProperties": false,
+            "properties": {
+              "denoms": {
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "claim"
+        ],
+        "type": "object"
+      }
+    ],
+    "title": "ExecuteMsg",
+    "definitions": {
+      "Uint128": {
+        "type": "string"
+      },
+      "Tier": {
+        "enum": [
+          "unbonding",
+          "bronze",
+          "silver",
+          "gold"
+        ],
+        "type": "string"
+      }
+    }
+  },
+  "query": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "config": {
+            "additionalProperties": false,
+            "type": "object"
+          }
+        },
+        "required": [
+          "config"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "totals": {
+            "additionalProperties": false,
+            "type": "object"
+          }
+        },
+        "required": [
+          "totals"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "user_info": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "address"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "user_info"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "positions_by_owner": {
+            "additionalProperties": false,
+            "properties": {
+              "limit": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "owner": {
+                "type": "string"
+              },
+              "start_after": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "owner"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "positions_by_owner"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "stakers": {
+            "additionalProperties": false,
+            "properties": {
+              "limit": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "start_after": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "stakers"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "positions": {
+            "additionalProperties": false,
+            "properties": {
+              "limit": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "start_after": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "positions"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "expired_positions": {
+            "additionalProperties": false,
+            "properties": {
+              "limit": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "start_after": {
+                "items": [
+                  {
+                    "format": "uint64",
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "maxItems": 2,
+                "minItems": 2,
+                "type": [
+                  "array",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "expired_positions"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "user_rewards": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "address"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "user_rewards"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "reward_denoms": {
+            "additionalProperties": false,
+            "type": "object"
+          }
+        },
+        "required": [
+          "reward_denoms"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "voting_power_at_height": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "type": "string"
+              },
+              "height": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "address"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "voting_power_at_height"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "total_power_at_height": {
+            "additionalProperties": false,
+            "properties": {
+              "height": {
+                "format": "uint64",
+                "minimum": 0,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "total_power_at_height"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "migration_status": {
+            "additionalProperties": false,
+            "type": "object"
+          }
+        },
+        "required": [
+          "migration_status"
+        ],
+        "type": "object"
+      }
+    ],
+    "title": "QueryMsg"
+  },
+  "cw20_hook": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "stake": {
+            "additionalProperties": false,
+            "properties": {
+              "tier": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/Tier"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "stake"
+        ],
+        "type": "object"
+      }
+    ],
+    "title": "Cw20HookMsg",
+    "definitions": {
+      "Tier": {
+        "enum": [
+          "unbonding",
+          "bronze",
+          "silver",
+          "gold"
+        ],
+        "type": "string"
+      }
+    }
+  },
+  "responses": {
+    "config": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "admin": {
+          "$ref": "#/definitions/Addr"
+        },
+        "asset": {
+          "$ref": "#/definitions/AssetInfo"
+        },
+        "drip_window": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "epoch": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_positions": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "min_position": {
+          "$ref": "#/definitions/Uint128"
+        },
+        "power_multiplier": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "power_reduction": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "release_times": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "reward_denoms": {
+          "items": {
+            "$ref": "#/definitions/AssetInfo"
+          },
+          "type": "array"
+        },
+        "reward_multiplier": {
+          "items": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "admin",
+        "asset",
+        "drip_window",
+        "epoch",
+        "max_positions",
+        "min_position",
+        "power_multiplier",
+        "power_reduction",
+        "release_times",
+        "reward_denoms",
+        "reward_multiplier"
+      ],
+      "title": "Config",
+      "type": "object",
+      "definitions": {
+        "Addr": {
+          "type": "string"
+        },
+        "AssetInfo": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "token": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "contract_addr": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "contract_addr"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "token"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "native_token": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "denom": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "denom"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "native_token"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "Uint128": {
+          "type": "string"
+        }
+      }
+    },
+    "expired_positions": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "items": {
+        "$ref": "#/definitions/Position"
+      },
+      "title": "Array_of_Position",
+      "type": "array",
+      "definitions": {
+        "Position": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "$ref": "#/definitions/Uint128"
+            },
+            "id": {
+              "type": "string"
+            },
+            "owner": {
+              "$ref": "#/definitions/Addr"
+            },
+            "release": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tier": {
+              "$ref": "#/definitions/Tier"
+            }
+          },
+          "required": [
+            "amount",
+            "id",
+            "owner",
+            "release",
+            "tier"
+          ],
+          "type": "object"
+        },
+        "Uint128": {
+          "type": "string"
+        },
+        "Addr": {
+          "type": "string"
+        },
+        "Tier": {
+          "enum": [
+            "unbonding",
+            "bronze",
+            "silver",
+            "gold"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "migration_status": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": true,
+      "properties": {
+        "phase": {
+          "$ref": "#/definitions/Phase"
+        }
+      },
+      "required": [
+        "phase"
+      ],
+      "title": "MigrationStatusResponse",
+      "type": "object",
+      "definitions": {
+        "Phase": {
+          "enum": [
+            "reset",
+            "convert_tiered",
+            "convert_bonded",
+            "collect_stakers",
+            "settle",
+            "snapshot",
+            "credit",
+            "reconcile",
+            "live",
+            "failed"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "positions": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "items": {
+        "$ref": "#/definitions/Position"
+      },
+      "title": "Array_of_Position",
+      "type": "array",
+      "definitions": {
+        "Position": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "$ref": "#/definitions/Uint128"
+            },
+            "id": {
+              "type": "string"
+            },
+            "owner": {
+              "$ref": "#/definitions/Addr"
+            },
+            "release": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tier": {
+              "$ref": "#/definitions/Tier"
+            }
+          },
+          "required": [
+            "amount",
+            "id",
+            "owner",
+            "release",
+            "tier"
+          ],
+          "type": "object"
+        },
+        "Uint128": {
+          "type": "string"
+        },
+        "Addr": {
+          "type": "string"
+        },
+        "Tier": {
+          "enum": [
+            "unbonding",
+            "bronze",
+            "silver",
+            "gold"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "positions_by_owner": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "items": {
+        "$ref": "#/definitions/Position"
+      },
+      "title": "Array_of_Position",
+      "type": "array",
+      "definitions": {
+        "Position": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "$ref": "#/definitions/Uint128"
+            },
+            "id": {
+              "type": "string"
+            },
+            "owner": {
+              "$ref": "#/definitions/Addr"
+            },
+            "release": {
+              "format": "uint64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tier": {
+              "$ref": "#/definitions/Tier"
+            }
+          },
+          "required": [
+            "amount",
+            "id",
+            "owner",
+            "release",
+            "tier"
+          ],
+          "type": "object"
+        },
+        "Uint128": {
+          "type": "string"
+        },
+        "Addr": {
+          "type": "string"
+        },
+        "Tier": {
+          "enum": [
+            "unbonding",
+            "bronze",
+            "silver",
+            "gold"
+          ],
+          "type": "string"
+        }
+      }
+    },
+    "reward_denoms": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "items": {
+        "$ref": "#/definitions/AssetInfo"
+      },
+      "title": "Array_of_AssetInfo",
+      "type": "array",
+      "definitions": {
+        "AssetInfo": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "token": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "contract_addr": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "contract_addr"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "token"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "native_token": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "denom": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "denom"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "native_token"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    "stakers": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "items": {
+        "$ref": "#/definitions/StakerResponse"
+      },
+      "title": "Array_of_StakerResponse",
+      "type": "array",
+      "definitions": {
+        "StakerResponse": {
+          "additionalProperties": false,
+          "properties": {
+            "address": {
+              "$ref": "#/definitions/Addr"
+            },
+            "units": {
+              "items": {
+                "$ref": "#/definitions/Uint128"
+              },
+              "maxItems": 5,
+              "minItems": 5,
+              "type": "array"
+            },
+            "voting_power": {
+              "$ref": "#/definitions/Uint128"
+            }
+          },
+          "required": [
+            "address",
+            "units",
+            "voting_power"
+          ],
+          "type": "object"
+        },
+        "Addr": {
+          "type": "string"
+        },
+        "Uint128": {
+          "type": "string"
+        }
+      }
+    },
+    "total_power_at_height": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "power": {
+          "$ref": "#/definitions/Uint128"
+        }
+      },
+      "required": [
+        "height",
+        "power"
+      ],
+      "title": "TotalPowerAtHeightResponse",
+      "type": "object",
+      "definitions": {
+        "Uint128": {
+          "type": "string"
+        }
+      }
+    },
+    "totals": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "total_principal": {
+          "$ref": "#/definitions/Uint128"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/definitions/Uint128"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "type": "array"
+        },
+        "voting_power": {
+          "$ref": "#/definitions/Uint128"
+        }
+      },
+      "required": [
+        "total_principal",
+        "units",
+        "voting_power"
+      ],
+      "title": "TotalsResponse",
+      "type": "object",
+      "definitions": {
+        "Uint128": {
+          "type": "string"
+        }
+      }
+    },
+    "user_info": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "bonded": {
+          "$ref": "#/definitions/Uint128"
+        },
+        "open_positions": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/definitions/Uint128"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "type": "array"
+        },
+        "voting_power": {
+          "$ref": "#/definitions/Uint128"
+        }
+      },
+      "required": [
+        "bonded",
+        "open_positions",
+        "units",
+        "voting_power"
+      ],
+      "title": "UserInfoResponse",
+      "type": "object",
+      "definitions": {
+        "Uint128": {
+          "type": "string"
+        }
+      }
+    },
+    "user_rewards": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "items": {
+        "$ref": "#/definitions/RewardAmount"
+      },
+      "title": "Array_of_RewardAmount",
+      "type": "array",
+      "definitions": {
+        "RewardAmount": {
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "$ref": "#/definitions/Uint128"
+            },
+            "denom": {
+              "$ref": "#/definitions/AssetInfo"
+            }
+          },
+          "required": [
+            "amount",
+            "denom"
+          ],
+          "type": "object"
+        },
+        "Uint128": {
+          "type": "string"
+        },
+        "AssetInfo": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "token": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "contract_addr": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "contract_addr"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "token"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "native_token": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "denom": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "denom"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "native_token"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    "voting_power_at_height": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "power": {
+          "$ref": "#/definitions/Uint128"
+        }
+      },
+      "required": [
+        "height",
+        "power"
+      ],
+      "title": "VotingPowerAtHeightResponse",
+      "type": "object",
+      "definitions": {
+        "Uint128": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
