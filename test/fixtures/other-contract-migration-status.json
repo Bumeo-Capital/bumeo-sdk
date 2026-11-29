@@ -1,0 +1,1 @@
+{"code":2,"message":"Error parsing into type cw20_taxed::msg::QueryMsg: unknown variant `migration_status`, expected one of `balance`, `token_info`, `minter`, `allowance`, `all_allowances`, `all_spender_allowances`, `all_accounts`, `marketing_info`, `download_logo`, `tax_map`: query wasm contract failed","details":[]}
