@@ -15,7 +15,7 @@ npm ci
 npm test                 # unit tests, no network
 npm run generate:check   # generated types match schema/
 npm run test:browser     # packed package through Vite and webpack in Chromium, -- --public for the public nodes
-npm run test:live        # columbus-5 before the cutover, needs network
+npm run test:live        # columbus-5 is Live, needs network
 npm run test:localnet    # needs a Juris localnet, see test/localnet/staking.test.ts
 ```
 

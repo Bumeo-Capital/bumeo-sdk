@@ -17,9 +17,10 @@ Options: `chainId`, `lcd`, `juris.staking`, `juris.token`, `fetch`, `timeoutMs`.
 
 | State | What a frontend does |
 |---|---|
-| `legacy` | runs its own legacy staking code |
-| `migrating`, `failed` | shows staking as unavailable |
+| `legacy`, `migrating`, `failed` | shows staking as unavailable |
 | `live` | uses the SDK |
+
+columbus-5 has been `live` since 2026-12-07. `legacy` now only means a contract that still runs the old code, for example on another network.
 
 `failed` includes old code that was frozen by a rollback after Live. A node that cannot be reached throws `ConnectionError` and is never a state. Ask again while the page stays open.
 
